@@ -8,6 +8,7 @@
   "droppable": ["ə"],
   "exceptions": { "ferment": "fɛʁm(ə)(‿t)", "jouent": "ʒu(‿t)", "immeuble": "im(m)øbl(ə)", "immeubles": "im(m)øbl(ə)", "l'immeuble": "lim(m)øbl(ə)", "héroïne": "eʁɔin(ə)", "héroïnes": "eʁɔin(ə)", "sandwichs": "sɑ̃dwi(t)ʃ(ə)" },
   "rewrites": [{ "spelling": "gn", "from": "nj", "to": "ɲ" }],
+  "silentFinals": { "t": ["t", "d"], "d": ["t", "d"], "s": ["s", "z"], "x": ["s", "z", "k"], "z": ["s", "z"], "p": ["p"], "r": ["ʁ"], "g": ["ɡ", "k"], "c": ["k"], "n": ["n"] },
   "muteE": "(e|es|ent)$",
   "noLink": "^(onze|oui|huit|héros$|hér[io]ss|haut|hasard|hibou|honte|hors|handicap|haricot|homard|holland|hongr|hockey|hall|hamster|hanche|hangar|harc|hach|haie|harn|harp|hublot|heurt|hiérarch|houle|housse|hurl|hutte)",
   "categories": [

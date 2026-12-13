@@ -12,6 +12,8 @@ export type Profile = {
   exceptions: Record<string, string>
   /** つづりに応じた IPA の書き換え */
   rewrites: { spelling: string; from: string; to: string }[]
+  /** 読まないことが多い語末の文字と、読んでしまったときの音 */
+  silentFinals: Record<string, string[]>
   /** 子音で終わる語のうち、最後に軽く ə を添えてもよいつづり */
   muteE: string
   categories: Category[]

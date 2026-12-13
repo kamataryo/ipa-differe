@@ -20,7 +20,9 @@ export const align = (targets: Target[], heard: Heard[], profile: Profile): Op[]
     if (same(a, b)) return 0.1
     if (CLOSE.has(a + b) || a[0] === b[0]) return 0.7
     // 母音と子音、読まなくてもよい音は、置換より「脱落＋挿入」に寄せる
-    return !optional && VOWELS.has(a[0]) === VOWELS.has(b[0]) ? 1 : 2.1
+    if (optional || VOWELS.has(a[0]) !== VOWELS.has(b[0])) return 2.1
+    // 同点なら、母音どうしを同じ列に置く
+    return VOWELS.has(a[0]) ? 0.9 : 1
   }
   const canSkip = (t: Target) => t.optional || profile.droppable.includes(t.ipa)
   const deletion = (t: Target) => (canSkip(t) ? 0.1 : 1)

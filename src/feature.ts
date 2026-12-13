@@ -1,6 +1,6 @@
 import guide from '../profiles/fr.phones.json'
 import { $, button, el } from './dom.ts'
-import { cells, isWrong, type Pair } from './pairs.ts'
+import { cells, isWrong, type Pair, type Reason } from './pairs.ts'
 
 type Guide = { name: string; how: string; examples: string[] }
 const guides = new Map<string, Guide>(Object.entries(guide).map(([ipa, g]) => [ipa.normalize('NFD'), g]))
@@ -28,7 +28,7 @@ dialog.onclick = (event) => {
   if (event.target === dialog) dialog.close()
 }
 
-const describe = (ipa: string, status = '') => {
+const describe = (ipa: string, status = '', brief = false) => {
   const g = guides.get(ipa)
   return el(
     'div',
@@ -39,11 +39,11 @@ const describe = (ipa: string, status = '') => {
       '',
       ...(status ? [el('div', 'status', status)] : []),
       el('div', 'name', g?.name ?? 'フランス語では使わない音'),
-      ...(g ? [el('div', '', g.how)] : []),
+      ...(g && !brief ? [el('div', '', g.how)] : []),
       el(
         'div',
         'examples',
-        ...(g?.examples ?? []).map((example) => {
+        ...(brief ? [] : (g?.examples ?? [])).map((example) => {
           const [before, sound, after] = example.split(/[[\]]/)
           return button('', '', () => say(before + sound + after), before, el('mark', '', sound), after)
         }),
@@ -52,24 +52,44 @@ const describe = (ipa: string, status = '') => {
   )
 }
 
-const H = {
-  aspire: {
-    name: 'h アスピレ',
-    how: (word: string) => `${word} の h は読まないが、子音があるように扱う。前の語とつなげず、切って読む。`,
-  },
-  muet: {
-    name: 'h ミュエ',
-    how: (word: string) => `${word} の h はないものとして扱う。母音で始まる語と同じように、前の語とつなげて読む。`,
-  },
-}
-
-const note = (symbol: string, name: string, how: string) =>
+const note = (symbol: Node | string, name: string, how: string) =>
   el('div', 'phone', el('div', 'symbol', symbol), el('div', '', el('div', 'name', name), el('div', '', how)))
 
+const bare = (word: string) => word.replace(/[^\p{L}'’-]/gu, '')
+
+const explainReason = (reason: Reason) => {
+  const word = bare(reason.word)
+  switch (reason.type) {
+    case 'aspire':
+      return note('h', 'h アスピレ', `${word} の h は読まないが、子音があるように扱う。前の語とつなげず、切って読む。`)
+    case 'muet':
+      return note('h', 'h ミュエ', `${word} の h はないものとして扱う。母音で始まる語と同じように、前の語とつなげて読む。`)
+    case 'silent':
+      return note(
+        el('s', 'ending', 'ent'),
+        '読まない語尾',
+        `${word} の -ent は動詞の語尾なので読まない。${reason.coda} のあとに母音を入れず、` +
+          (reason.next ? `そのまま ${bare(reason.next)} につなげる。` : 'そこで止める。'),
+      )
+    case 'vowel':
+      return note(
+        reason.coda,
+        '余分な母音',
+        reason.before
+          ? `${word} の ${reason.coda} と ${reason.before} は続けて出す。間に母音を入れない。`
+          : reason.next
+            ? `${word} は ${reason.coda} で終わる。母音を足さず、そのまま ${bare(reason.next)} につなげる。`
+            : `${word} は ${reason.coda} で終わる。「ウ」や「オ」を足さず、子音だけで止める。`,
+      )
+    case 'consonant':
+      return note(el('s', 'ending', reason.letter), '読まない子音', `${word} の語末の ${reason.letter} は、ここでは読まない。`)
+  }
+}
+
+/** 規則の誤りなら、音の出し方より先に理由を出す。余分な音の出し方は、練習させないように省く */
 const explain = (pair: Pair): Node[] => {
-  const { h } = pair
-  // 音そのものより、つなげるかどうかの理由を先に出す
-  return h ? [note('h', H[h.type].name, H[h.type].how(h.word.replace(/[^\p{L}'’-]/gu, ''))), ...explainPhone(pair)] : explainPhone(pair)
+  if (!pair.reason) return explainPhone(pair)
+  return [explainReason(pair.reason), ...(pair.kind === 'ins' ? [describe(pair.heard!, '手本にない音', true)] : explainPhone(pair))]
 }
 
 const explainPhone = (pair: Pair): Node[] => {
