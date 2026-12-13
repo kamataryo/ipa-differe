@@ -40,7 +40,7 @@ const tile = (phone: string, i: number, y: number, wrong: boolean) => {
 }
 const ogp = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, sans-serif">
   <rect width="1200" height="630" fill="#121212"/>
-  <svg x="76" y="62" width="112" height="112" viewBox="58 58 396 396">${icon.replace(/<\/?svg[^>]*>|<rect[^>]*>/g, '')}</svg>
+  <svg x="76" y="62" width="112" height="112" viewBox="0 0 512 512">${icon.replace(/<\/?svg[^>]*>/g, '').replaceAll('#121212', '#2c2c2c')}</svg>
   <text x="216" y="144" font-size="72" font-weight="700" fill="#f2f2f2">IPA différé</text>
   <text x="80" y="306" font-size="84" fill="#f2f2f2">Les<tspan fill="#8a8a8a">‿</tspan>enfants arrivent</text>
   <path d="M80 322H204M522 322H784" stroke="#fb923c" stroke-width="6"/>

@@ -23,6 +23,7 @@ const SEEN = 'ipa-differe:seen'
 const main = $('main')
 const output = $<HTMLOutputElement>('footer output')
 const recordAll = $<HTMLButtonElement>('#record')
+const next = $<HTMLButtonElement>('#next')
 
 let card: Card
 let lines: Line[] = []
@@ -97,6 +98,9 @@ const render = () => {
     node.ariaLabel = mine && state === 'recording' ? '止める' : '録音'
   }
   paint(recordAll, 'all')
+  next.disabled = !(idle && modelReady)
+  // 読む準備ができるまで、文章は見せない
+  document.body.classList.toggle('preparing', !(cardReady && modelReady))
 
   const words = lines.flatMap((line) => line.words)
   const byTarget = Map.groupBy(targets, (t) => t.word)
@@ -238,6 +242,11 @@ const toggle = async (target: Scope) => {
 }
 
 recordAll.onclick = () => toggle('all')
+next.onclick = () => {
+  output.textContent = ''
+  scrollTo(0, 0)
+  openCard(pickCard())
+}
 
 // 下に続きがある間だけ、フッターを浮かせて見せる
 const footer = $('footer')

@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, sans-serif">
   <rect width="1200" height="630" fill="#121212"/>
-  <svg x="76" y="62" width="112" height="112" viewBox="58 58 396 396">
-  
-  <circle cx="256" cy="256" r="178" fill="none" stroke="#f2f2f2" stroke-width="20" />
-  <circle cx="256" cy="256" r="144" fill="#dc2626" />
-  <!-- ʁ（フランス語の r） -->
-  <path d="M211 176V336H262a44 44 0 0 0 0-88H211M258 248 304 176" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+  <svg x="76" y="62" width="112" height="112" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2c2c2c" />
+  <!-- マイク。受けの弧はリエゾンの記号 ‿ に見立てる -->
+  <path d="M184 150v112a72 72 0 0 0 144 0V150z" fill="#f2f2f2" />
+  <path d="M122 268a134 134 0 0 0 268 0M256 402v42" fill="none" stroke="#f2f2f2" stroke-width="28" stroke-linecap="round" />
+  <path d="M230 222h52M230 260h52" stroke="#2c2c2c" stroke-width="16" stroke-linecap="round" />
+  <!-- ベレー帽 -->
+  <g transform="rotate(-9 256 150)" fill="#fb923c">
+    <path d="M262 52v34" stroke="#fb923c" stroke-width="20" stroke-linecap="round" />
+    <path d="M134 168c-26-50 40-94 128-94s168 36 144 82c-10 22-48 24-78 24H178c-22 0-38-2-44-12z" />
+  </g>
 
 </svg>
   <text x="216" y="144" font-size="72" font-weight="700" fill="#f2f2f2">IPA différé</text>
