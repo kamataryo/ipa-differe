@@ -1,0 +1,44 @@
+{
+  "lang": "fr",
+  "model": "Cnam-LMSSC/wav2vec2-french-phonemizer",
+  "espeak": "fr-fr",
+  "voice": { "lang": "fr-FR", "name": "Thomas" },
+  "normalize": { "r": "ʁ", "g": "ɡ" },
+  "equivalents": [["e", "ɛ"], ["o", "ɔ"], ["ø", "œ", "ə"], ["a", "ɑ"], ["ɛ̃", "œ̃"]],
+  "droppable": ["ə"],
+  "exceptions": { "ferment": "fɛʁm(ə)(‿t)", "jouent": "ʒu(‿t)", "immeuble": "im(m)øbl(ə)", "immeubles": "im(m)øbl(ə)", "l'immeuble": "lim(m)øbl(ə)", "héroïne": "eʁɔin(ə)", "héroïnes": "eʁɔin(ə)", "sandwichs": "sɑ̃dwi(t)ʃ(ə)" },
+  "rewrites": [{ "spelling": "gn", "from": "nj", "to": "ɲ" }],
+  "muteE": "(e|es|ent)$",
+  "noLink": "^(onze|oui|huit|héros$|hér[io]ss|haut|hasard|hibou|honte|hors|handicap|haricot|homard|holland|hongr|hockey|hall|hamster|hanche|hangar|harc|hach|haie|harn|harp|hublot|heurt|hiérarch|houle|housse|hurl|hutte)",
+  "categories": [
+    {
+      "label": "リエゾン",
+      "about": "単独では読まない語末の子音を、次の語の母音につなげて読むこと（les‿enfants）。ここで数えるのは、必ずつなげる所だけです。",
+      "liaison": true
+    },
+    {
+      "label": "-ent",
+      "about": "ils や elles に続く動詞の語尾 -ent は読みません（ils habitent → il‿z abit）。語尾に余分な音が付いた語を数えます。",
+      "silentEnding": "ent$"
+    },
+    {
+      "label": "鼻母音",
+      "about": "息を鼻にも通す母音（ɑ̃ ɛ̃ ɔ̃ œ̃）。最後に「ン」を付けると、別の音に聞こえます。",
+      "phones": ["ɑ̃", "ɛ̃", "ɔ̃", "œ̃"]
+    },
+    { "label": "ʁ", "about": "フランス語の r。舌先を使わず、のどの奥でこすります。", "phones": ["ʁ"] },
+    { "label": "ʒ ʃ", "about": "唇を丸めて突き出す摩擦音（jour、chat）。唇がゆるむと z や s に聞こえます。", "phones": ["ʒ", "ʃ"] },
+    { "label": "u y ø", "about": "唇をしっかり丸める母音（tout、rue、deux、heure）。日本語の「ウ」は唇を丸めないので、ずれやすい音です。", "phones": ["u", "y", "ø", "œ"] }
+  ],
+  "liaison": {
+    "consonants": ["z", "t", "n", "ʁ", "p"],
+    "requiredAfter": [
+      "un", "les", "des", "aux", "mon", "ton", "son", "mes", "tes", "ses", "nos", "vos", "leurs", "ces", "cet",
+      "quels", "quelles", "quelques", "plusieurs", "deux", "trois", "six", "dix",
+      "nous", "vous", "ils", "elles", "on", "en",
+      "dans", "sans", "sous", "très", "quand",
+      "grand", "grands", "grandes", "petit", "petits", "petites", "gros", "bon", "bons", "bonnes", "beaux", "vieux",
+      "mauvais", "nouveaux", "nouvelles", "premier", "premiers", "dernier", "derniers", "anciens", "autres"
+    ]
+  }
+}

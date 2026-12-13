@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  protobufjs: false
+  workerd: true
+# 公開から1か月（分）たっていない版は入れない
+minimumReleaseAge: 43200

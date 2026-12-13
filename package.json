@@ -1,0 +1,24 @@
+{
+  "name": "ipa-differe",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --mode phone --host --port 5443",
+    "build": "tsc && vite build",
+    "deploy": "pnpm build && wrangler deploy",
+    "test": "node --test 'src/*.test.ts'"
+  },
+  "dependencies": {
+    "espeak-ng": "^1.0.2",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "wrangler": "^4.161.0"
+  }
+}

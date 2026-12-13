@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #121212);
+  --fg: light-dark(#1a1a1a, #f2f2f2);
+  --line: light-dark(#e4e4e4, #2e2e2e);
+  --fill: light-dark(#ededed, #2c2c2c);
+  --wrong: light-dark(#c2410c, #fb923c);
+  font: 18px/1.5 system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+/* iOS のボタンは、指定しないと青い字になる */
+button { color: inherit; font: inherit; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; box-sizing: border-box; width: 100%; max-width: 52rem; margin: 0 auto; padding: 2rem 1rem 1rem; }
+section { margin-bottom: 1.5rem; }
+.read section {
+  display: grid; grid-template-columns: 1fr 5.5rem; gap: 1rem; margin: 0; padding-block: 1.1rem;
+  &:first-child { padding-top: 0; }
+  & + section { border-top: 1px solid var(--line); }
+}
+p { --gap: 1rem; display: flex; flex-wrap: wrap; gap: 1rem var(--gap); margin: 0; }
+.tools { display: flex; gap: 0.5rem; align-items: start; &[hidden] { display: none; } }
+.chunk {
+  all: unset; display: grid; justify-items: start; border-radius: 4px;
+  &:enabled { cursor: pointer; }
+  -webkit-tap-highlight-color: transparent;
+  &:enabled:hover, &:focus-visible { background: color-mix(in srgb, currentColor 10%, transparent); }
+}
+.text { font-size: 1.35rem; }
+.tie { opacity: 0.5; }
+.space { display: inline-block; width: var(--gap); }
+.bad { text-decoration: underline 2px var(--wrong); text-underline-offset: 4px; }
+.ipa { display: flex; flex-wrap: wrap; row-gap: 0.25rem; .read & { min-height: 3em; } }
+.pair {
+  display: grid; justify-items: center;
+  & > * { min-height: 1.5em; }
+  & > :first-child { opacity: 0.6; }
+  &.wrong > :last-child { color: var(--wrong); font-weight: 700; }
+  &.wrong > :first-child { opacity: 1; }
+}
+footer {
+  position: sticky; bottom: 0; padding: 8px 1rem calc(8px + env(safe-area-inset-bottom)); background: var(--bg);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem; transition: background 0.2s;
+  /* 続きの文字が影に沈むように、上へ薄く重ねる */
+  &::before {
+    content: ''; position: absolute; inset: auto 0 100%; height: 2.25rem; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    background: linear-gradient(transparent, light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.75)));
+  }
+  /* 暗い画面では影が見えにくいので、面を少し明るくして浮かせる */
+  &.more { background: light-dark(#fff, #1f1f1f); &::before { opacity: 1; } }
+}
+output { font-size: 0.75rem; line-height: 1.35; overflow-wrap: anywhere; }
+#about-button { justify-self: end; }
+#about {
+  margin: auto 1rem calc(5.5rem + env(safe-area-inset-bottom)) auto; inset: auto 0 0 auto; padding: 1rem 1.25rem; font-size: 0.8rem; line-height: 1.9;
+  color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+  & > * { display: block; color: inherit; }
+}
+/* 円の中心がずれて見えないように、寸法はすべて偶数の px にして、半端な丸めが起きないようにする */
+.record {
+  --size: 40px; --ring: 2px; --disc: 30px;
+  position: relative; flex: none; box-sizing: border-box; width: var(--size); height: var(--size); padding: 0;
+  border: var(--ring) solid currentColor; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center;
+  /* 大きさは変えずに縮小するので、止めるときの四角も中心から動かない */
+  &::before { content: ''; width: var(--disc); height: var(--disc); border-radius: 50%; background: #dc2626; transition: scale 0.15s, border-radius 0.15s; }
+  &:disabled { cursor: default; opacity: 0.3; }
+  &[data-state='recording']::before { scale: 0.5; border-radius: 20%; }
+  /* 輪は欠けさせず、その上で弧だけを回す */
+  &[data-state='loading'] {
+    opacity: 1; cursor: progress; border-color: color-mix(in srgb, currentColor 25%, transparent);
+    &::before { opacity: 0.3; }
+    &::after { content: ''; position: absolute; inset: calc(-1 * var(--ring)); border: var(--ring) solid transparent; border-top-color: currentColor; border-radius: 50%; animation: spin 1s linear infinite; }
+  }
+}
+#record { --size: 56px; --ring: 3px; --disc: 42px; }
+.icon {
+  flex: none; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer;
+  &::before { content: ''; display: block; width: 26px; height: 26px; margin: auto; background: currentColor; mask: var(--icon) center / contain; }
+  &:disabled { cursor: default; opacity: 0.3; }
+}
+.listen, .voice { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E"); }
+#edit { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.2V21h3.8L17.8 9.9l-3.7-3.7L3 17.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7L20.7 7z'/%3E%3C/svg%3E"); }
+#add { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z'/%3E%3C/svg%3E"); }
+header { display: flex; gap: 0.5rem; max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 0; }
+select { flex: 1; min-width: 0; font: inherit; padding: 0.25rem 0.5rem; }
+dialog { color: inherit; background: var(--bg); width: min(44rem, 100vw - 2rem); box-sizing: border-box; border: 0; border-radius: 12px; padding: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+form { display: grid; gap: 1rem; }
+textarea { font: inherit; resize: vertical; padding: 0.5rem; }
+menu { display: flex; justify-content: end; gap: 0.5rem; margin: 0; padding: 0; & button { font: inherit; padding: 0.25rem 1rem; } }
+#remove { margin-right: auto; }
+.close { all: unset; position: absolute; top: 1.25rem; right: 1rem; cursor: pointer; width: 2.25rem; height: 2.25rem; line-height: 2.25rem; text-align: center; &::before { content: '×'; font-size: 1.5rem; } &:focus-visible { outline: auto; } }
+#feature {
+  & h2 { margin: 0 2.25rem 1rem 0; font-size: 2rem; font-weight: 600; line-height: 1.3; }
+  & .compare { --row: 2.75rem; display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+  & .voices { display: grid; align-content: start; gap: 0.25rem; }
+  & .voice {
+    height: var(--row); padding: 0 0.8rem 0 0.6rem; border: 0; border-radius: 8px; background: var(--fill); cursor: pointer; display: flex; align-items: center; gap: 0.35rem; white-space: nowrap;
+    &::before { content: ''; width: 20px; height: 20px; background: currentColor; mask: var(--icon) center / contain; }
+  }
+  & .phones { display: flex; flex-wrap: wrap; gap: 0.5rem 0.25rem; }
+  & .phones button {
+    all: unset; box-sizing: border-box; display: grid; gap: 0.25rem; min-width: 2.25rem; text-align: center; cursor: pointer;
+    font-size: 1.6rem; line-height: var(--row);
+    & span { min-height: var(--row); padding-inline: 0.35rem; border-radius: 8px; background: color-mix(in srgb, currentColor 8%, transparent); }
+    &[aria-pressed='true'] span { background: color-mix(in srgb, currentColor 22%, transparent); }
+    &:focus-visible { outline: 2px solid currentColor; border-radius: 8px; }
+    &.wrong span:last-child:not(:first-child) { color: var(--wrong); font-weight: 700; }
+    &:is(.liaison, .enchainement) { min-width: 1.25rem; & span { padding-inline: 0; } &[aria-pressed='false'] span { background: none; } }
+  }
+  /* すべての説明を重ねて置き、選んだものだけ見せる。高さが変わらない */
+  & .detail { display: grid; & > * { grid-area: 1 / 1; visibility: hidden; display: grid; gap: 1rem; align-content: start; } & > .shown { visibility: visible; } }
+  & .phone { display: grid; grid-template-columns: 3rem 1fr; gap: 0.75rem; }
+  & .symbol { font-size: 2.25rem; line-height: 1.2; text-align: center; }
+  & .name { font-weight: 600; }
+  & .status { font-size: 0.85rem; opacity: 0.7; }
+  & .examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; & button { padding: 0.25rem 0.85rem; border: 0; border-radius: 8px; background: var(--fill); cursor: pointer; } }
+  & mark { background: none; color: inherit; font-weight: 700; text-decoration: underline 2px; text-underline-offset: 4px; }
+}
+#stats { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0 2.5rem; align-items: start; }
+.stat { display: flex; align-items: center; gap: 0.1rem; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.stale { opacity: 0.4; }
+.info {
+  all: unset; cursor: help; padding: 0.6rem; -webkit-tap-highlight-color: transparent;
+  &::before { content: 'i'; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border: 1.5px solid currentColor; border-radius: 50%; font: italic 600 0.75rem/1 Georgia, serif; opacity: 0.55; }
+  &:is(:hover, :focus-visible)::before { opacity: 1; }
+}
+#tip {
+  position: fixed; inset: auto; margin: 0; box-sizing: border-box; width: max-content; max-width: min(22rem, 100vw - 1rem); padding: 0.6rem 0.8rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; font-size: 0.85rem; pointer-events: none;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}
+.rate { margin-left: auto; font-variant-numeric: tabular-nums; }
+.count { width: 4rem; text-align: right; font-size: 0.85rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  main { padding-top: max(1.25rem, env(safe-area-inset-top)); }
+  .read section { grid-template-columns: 1fr 40px; }
+  .tools { flex-direction: column; }
+  p { --gap: 0.75rem; row-gap: 0.75rem; }
+  /* 下から出す */
+  #feature { width: 100%; max-width: none; margin: auto 0 0; border-radius: 16px 16px 0 0; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+  /* 16px より小さいと、iOS で入力時に拡大される */
+  select, textarea { font-size: 1rem; }
+}
+/* iPhone SE など */
+@media (max-width: 23.5rem) {
+  :root { font-size: 16px; }
+  #feature { & h2 { font-size: 1.6rem; } & .compare { --row: 2.5rem; } & .phones button { min-width: 2rem; font-size: 1.45rem; } }
+}
+@keyframes spin { to { rotate: 1turn; } }

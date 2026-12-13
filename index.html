@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IPA différé</title>
+    <meta name="description" content="フランス語の音読を録音して、手本の発音記号と一音ずつ比べます。" />
+    <link rel="canonical" href="https://ipa-differe.kamataryo.workers.dev/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="IPA différé" />
+    <meta property="og:description" content="フランス語の音読を録音して、手本の発音記号と一音ずつ比べます。" />
+    <meta property="og:url" content="https://ipa-differe.kamataryo.workers.dev/" />
+    <meta property="og:image" content="https://ipa-differe.kamataryo.workers.dev/ogp.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="「Les enfants arrivent」の手本の発音記号と、聞こえた発音記号を上下に並べた図" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main></main>
+    <footer>
+      <output lang="ja"></output>
+      <button id="record" class="record" aria-label="録音" disabled></button>
+      <button id="about-button" class="info" popovertarget="about" aria-label="このアプリについて"></button>
+    </footer>
+    <div id="about" popover lang="ja">
+      <strong>IPA différé</strong>
+      <span>録音は端末の外に送りません</span>
+      <span>© 2026 kamataryo</span>
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>
+      <a href="https://github.com/kamataryo/ipa-differe">ソースコード</a>
+      <a href="/licenses.txt">使用ソフトウェア</a>
+    </div>
+    <dialog id="feature">
+      <button class="close" aria-label="閉じる"></button>
+      <h2></h2>
+      <div class="compare">
+        <div class="voices"></div>
+        <div class="phones"></div>
+      </div>
+      <div class="detail"></div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
